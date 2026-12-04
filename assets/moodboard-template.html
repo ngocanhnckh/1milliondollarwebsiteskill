@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodboard: BRAND</title>
+<!-- Moodboard only: fonts may load from Google Fonts here. The real site self-hosts them. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fonts" rel="stylesheet" href="">
+<style>
+  body { margin: 0; background: #111; color: #eee; font: 15px/1.5 ui-sans-serif, system-ui, sans-serif; }
+  header.mb { padding: 48px 56px 24px; display: flex; justify-content: space-between; align-items: end; border-bottom: 1px solid #2a2a2a; }
+  header.mb h1 { margin: 0; font-weight: 300; font-size: 44px; letter-spacing: -.03em; }
+  header.mb p { margin: 6px 0 0; color: #999; max-width: 60ch; }
+  .dir { padding: 56px; border-bottom: 1px solid #2a2a2a; }
+  .dir__head { display: flex; gap: 24px; align-items: baseline; margin-bottom: 28px; }
+  .dir__tag { font: 600 12px/1 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; background: #222; }
+  .dir__tag.rec { background: #e9f7ee; color: #0b3; }
+  .dir h2 { margin: 0; font-weight: 400; font-size: 30px; letter-spacing: -.02em; }
+  .dir__idea { color: #bbb; margin: 0; }
+  .hero { position: relative; height: 560px; border-radius: 20px; overflow: hidden; display: grid; align-content: end; padding: 56px; margin-bottom: 28px; isolation: isolate; }
+  .hero__scene { position: absolute; inset: 0; z-index: -1; }
+  .hero h3 { margin: 0; font-weight: 300; letter-spacing: -.045em; line-height: .95; font-size: 92px; max-width: 12ch; }
+  .hero h3 em { font-style: italic; font-weight: 400; }
+  .hero p { max-width: 44ch; font-size: 18px; margin: 20px 0 26px; }
+  .hero .btns { display: flex; gap: 12px; }
+  .hero .btn { padding: 15px 24px; border-radius: 999px; font-weight: 500; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 28px; }
+  .box { background: #181818; border: 1px solid #262626; border-radius: 16px; padding: 22px; }
+  .box h4 { margin: 0 0 14px; font: 600 11px/1 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #8a8a8a; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+  .sw div { border-radius: 10px; height: 74px; display: flex; flex-direction: column; justify-content: end; padding: 8px; font: 11px/1.25 ui-monospace, monospace; box-shadow: 0 0 0 1px #ffffff14 inset; }
+  .type .d { font-size: 54px; line-height: 1; letter-spacing: -.04em; font-weight: 300; }
+  .type .t { font-size: 16px; color: #bbb; margin: 12px 0; }
+  .type .m { font: 12px ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #999; }
+  ul.lst { margin: 0; padding-left: 18px; color: #ccc; } ul.lst li { margin: 4px 0; }
+  .refs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 28px; }
+  .refs a { display: block; color: #aaa; font-size: 12px; }
+  .refs img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; margin-bottom: 6px; background: #222; }
+  .ok { color: #6d6; } .bad { color: #f66; }
+</style>
+</head>
+<body>
+<header class="mb">
+  <div><h1 id="t">BRAND: moodboard</h1><p id="s">2–3 directions from Dribbble trend research. Pick one; tell us what to change.</p></div>
+  <p id="d"></p>
+</header>
+<main id="dirs"></main>
+
+<script>
+/* ======= FILL THIS IN. Everything below renders from it. ======= */
+const BOARD = {
+  brand: 'BRAND', date: '2026-01-01',
+  fonts: 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap',
+  directions: [
+    {
+      key: 'A', recommended: true, name: 'Direction name', idea: 'One line: the world this site lives in.',
+      signature: 'The one memorable thing, and which sections it drives.',
+      palette: [ // role, hex. The first two are bg and ink; contrast is checked automatically.
+        ['bg', '#080706'], ['ink', '#f4ede4'], ['ink-2', '#c9c0b5'], ['muted', '#8d857b'], ['accent', '#ffb25e'], ['scene-2', '#ff4f7b'], ['scene-4', '#7a5cff'],
+      ],
+      gradient: 'linear-gradient(100deg,#ffc56e,#ff7a3d 28%,#ff4f7b 52%,#d948c9 74%,#7a5cff)',
+      type: { display: "'Inter Tight', sans-serif", serif: "'Instrument Serif', serif", mono: "'JetBrains Mono', monospace", names: 'Inter Tight 300 / Instrument Serif Italic / JetBrains Mono' },
+      hero: { eyebrow: 'Eyebrow · Place', title: 'Headline with one <em>italic turn.</em>', lead: 'One specific sentence with a number or a name in it.', cta1: 'Primary action', cta2: 'Secondary' },
+      scene: 'radial-gradient(70% 60% at 50% 118%, #ff4f7b66, transparent 70%), radial-gradient(40% 40% at 20% 110%, #ffb25e44, transparent 70%), radial-gradient(40% 40% at 82% 110%, #7a5cff55, transparent 70%)',
+      motion: ['Easing cubic-bezier(.2,.7,.1,1), entrances 1.1–1.3 s', 'Hero: line-mask headline; scene at full strength', 'Manifesto: words light up with scroll', 'Method: pinned stepper, scene morphs per step', 'Will NOT move: body copy, nav, logos (marquee only)'],
+      imagery: ['Documentary photos, 35mm, warm tungsten + one accent light', 'Real logos, monochrome', 'Covers: generated from type + geometry'],
+      refs: [ // from research/moodboard/refs/index.json
+        { img: 'refs/123.png', title: 'Shot title', by: 'Designer', url: 'https://dribbble.com/shots/123', take: 'what we take' },
+      ],
+    },
+  ],
+};
+/* ================================================================ */
+const lum = h => { const c = h.replace('#', '').match(/../g).map(x => parseInt(x, 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+document.getElementById('fonts').href = BOARD.fonts;
+document.title = 'Moodboard: ' + BOARD.brand;
+document.getElementById('t').textContent = BOARD.brand + ': moodboard';
+document.getElementById('d').textContent = BOARD.date;
+document.getElementById('dirs').innerHTML = BOARD.directions.map(D => {
+  const pal = Object.fromEntries(D.palette); const bg = pal.bg, ink = pal.ink;
+  const checks = D.palette.filter(([r]) => r !== 'bg').map(([r, h]) => { const c = ratio(h, bg); const need = r === 'ink' || r === 'ink-2' ? 4.5 : 3; return `<li>${r} on bg: <b class="${c >= need ? 'ok' : 'bad'}">${c.toFixed(1)}:1</b></li>`; }).join('');
+  return `<section class="dir" id="dir-${D.key}">
+  <div class="dir__head"><span class="dir__tag ${D.recommended ? 'rec' : ''}">Direction ${D.key}${D.recommended ? ' · recommended' : ''}</span><h2>${D.name}</h2><p class="dir__idea">${D.idea}</p></div>
+  <div class="hero" style="background:${bg};color:${ink};font-family:${D.type.display}">
+    <div class="hero__scene" style="background:${D.scene}"></div>
+    <span style="font:500 12px/1 ${D.type.mono};letter-spacing:.16em;text-transform:uppercase;color:${pal.muted || ink};margin-bottom:22px">— ${D.hero.eyebrow}</span>
+    <h3>${D.hero.title.replace(/<em>/g, `<em style="font-family:${D.type.serif}">`)}</h3>
+    <p style="color:${pal['ink-2'] || ink}">${D.hero.lead}</p>
+    <div class="btns"><span class="btn" style="background:linear-gradient(#fff,#f6eee6) padding-box,${D.gradient} border-box;border:2px solid transparent;color:#140f0d">${D.hero.cta1} ↗</span><span class="btn" style="box-shadow:0 0 0 1px ${ink}33 inset;color:${ink}">${D.hero.cta2}</span></div>
+  </div>
+  <div class="grid">
+    <div class="box"><h4>Palette</h4><div class="sw">${D.palette.map(([r, h]) => `<div style="background:${h};color:${ratio(h, '#000000') > 7 ? '#111' : '#eee'}"><b>${r}</b>${h}</div>`).join('')}<div style="background:${D.gradient};color:#111"><b>gradient</b></div></div><ul class="lst" style="margin-top:14px">${checks}</ul></div>
+    <div class="box type"><h4>Type</h4><div class="d" style="font-family:${D.type.display}">Aa Display <em style="font-family:${D.type.serif}">italic</em></div><div class="t" style="font-family:${D.type.display}">Body: 17/1.6, max 40em. The quick brown fox jumps over the lazy dog.</div><div class="m" style="font-family:${D.type.mono}">— 07 · Mono label</div><p style="color:#888;font-size:12px;margin:14px 0 0">${D.type.names}</p></div>
+    <div class="box"><h4>Signature</h4><p style="margin:0 0 16px">${D.signature}</p><h4>Motion</h4><ul class="lst">${D.motion.map(x => `<li>${x}</li>`).join('')}</ul><h4 style="margin-top:16px">Imagery</h4><ul class="lst">${D.imagery.map(x => `<li>${x}</li>`).join('')}</ul></div>
+  </div>
+  <div class="refs">${D.refs.map(r => `<a href="${r.url}" target="_blank" rel="noopener"><img src="${r.img}" alt="">${r.title}, ${r.by}<br><i>Take: ${r.take}</i></a>`).join('')}</div>
+</section>`;
+}).join('');
+</script>
+</body>
+</html>

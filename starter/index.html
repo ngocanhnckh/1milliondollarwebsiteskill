@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starter: editorial scroll site</title>
+<meta name="description" content="Working skeleton of every mechanic in the 1milliondollarwebsiteskill: replace the content, keep the structure.">
+<!-- Starter only: Google Fonts for a quick preview. Real sites self-host subsetted WOFF2 (references/03-design-system.md). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+  /* starter-only layout bits; move what you keep into your own site.css */
+  .hero { min-height: 100svh; display: grid; align-content: end; padding-bottom: 14vh; }
+  .hero__ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin-top: 56px; }
+  .stats div { padding: 24px 0; } .stats b { display: block; font-size: clamp(2.4rem, 5vw, 4.6rem); font-weight: 300; letter-spacing: -.04em; }
+  .stats span { color: var(--muted); font-size: 14px; }
+  .manifesto p { font-size: clamp(1.8rem, 4vw, 3.6rem); line-height: 1.12; letter-spacing: -.035em; font-weight: 300; max-width: 22ch; margin: 24px 0 0; }
+  .rail { display: flex; gap: 28px; list-style: none; padding: 0; margin: 28px 0 40px; font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .step-card h3 { font-size: clamp(2rem, 4vw, 3.6rem); font-weight: 300; letter-spacing: -.04em; margin: 0 0 12px; }
+  .step-card p { color: var(--ink-2); max-width: 46ch; }
+  .tl__item h3 { margin: 0 0 6px; font-weight: 400; } .tl__item p { margin: 0; color: var(--ink-2); }
+  .pstack__card h3 { font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 300; margin: 0 0 10px; letter-spacing: -.03em; }
+  .site-footer { padding: 48px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  @media (max-width: 700px) { .stats { grid-template-columns: 1fr; } .nav__links { display: none; } }
+</style>
+<script type="module" src="./dist/motion.js"></script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="cols" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Main">
+  <a href="/" style="font-weight:500;letter-spacing:-.02em">BRAND</a>
+  <ul class="nav__links"><li><a href="#method">Method</a></li><li><a href="#story">Story</a></li><li><a href="#principles">Principles</a></li></ul>
+  <a class="btn btn--glow" style="--h:42px;padding:0 18px" href="#contact">Talk to us</a>
+</nav>
+
+<main id="main">
+  <section class="hero" data-world="hero">
+    <div class="wrap">
+      <span class="eyebrow" data-fade>Studio · City, Country</span>
+      <h1 class="display h-xxl on-scene" style="margin-top:22px"><span class="line"><span>One sentence that</span></span><span class="line"><span>only <em>you</em> could say.</span></span></h1>
+      <p class="lead" data-fade style="margin-top:24px">A specific promise with a number in it: shipped in 30 days, 10× faster, 4 countries.</p>
+      <div class="hero__ctas" data-fade><a class="btn btn--glow" href="#contact">Primary action ↗</a><a class="btn btn--ghost" href="#method">See how it works</a></div>
+    </div>
+  </section>
+
+  <section class="section manifesto" data-world="manifesto">
+    <div class="wrap">
+      <span class="eyebrow">01 · Belief</span>
+      <p data-words>We believe the best work is <em>specific</em>: real numbers, real places, real people, and one idea carried all the way through.</p>
+      <div class="stats rv"><div><b data-count="30" data-suf=" days">0</b><span>from brief to launch</span></div><div><b data-count="12">0</b><span>countries served</span></div><div><b data-count="98.6" data-dec="1" data-suf="%">0</b><span>on-time delivery</span></div></div>
+    </div>
+  </section>
+
+  <section class="pin" data-world="flow" data-stepper id="method" style="height:420vh">
+    <div class="pin__sticky"><div class="wrap">
+      <span class="eyebrow">02 · Method</span>
+      <ol class="rail"><li class="step">Frame</li><li class="step">Build</li><li class="step">Prove</li><li class="step">Ship</li></ol>
+      <div class="step-cards">
+        <article class="step-card"><h3>Frame the <em>problem.</em></h3><p>What each step does, in one concrete sentence. <b data-meter="120" data-suf=" interviews">0</b></p></article>
+        <article class="step-card"><h3>Build in <em>days.</em></h3><p>The scene morphs into a flow through stations while this section is pinned.</p></article>
+        <article class="step-card"><h3>Prove it <em>works.</em></h3><p>Evidence, not adjectives: tests, audits, before→after numbers.</p></article>
+        <article class="step-card"><h3>Ship and <em>stay.</em></h3><p>The last step hands the reader to the next section.</p></article>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" data-world="calm" id="story">
+    <div class="wrap split">
+      <div><span class="eyebrow">03 · Story</span><h2 class="display h-l rv" style="margin-top:18px">How we <em>got here.</em></h2></div>
+      <ol data-tl>
+        <li class="tl__item"><span class="eyebrow">2019</span><h3>Founded</h3><p>Where, by whom, and why it mattered.</p></li>
+        <li class="tl__item"><span class="eyebrow">2022</span><h3>First big win</h3><p>A client, a number, a place.</p></li>
+        <li class="tl__item"><span class="eyebrow">2025</span><h3>Rebuilt how we build</h3><p>The method that changed the company.</p></li>
+        <li class="tl__item"><span class="eyebrow">Now</span><h3>Today</h3><p>Offices, team size, what is next.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" data-world="converge">
+    <div class="wrap" style="min-height:120vh;display:grid;align-content:center;text-align:center">
+      <span class="eyebrow" style="justify-self:center">04 · The answer</span>
+      <h2 class="display h-xl on-scene" style="margin-top:18px">Many attempts. <em>One answer.</em></h2>
+      <p class="lead" style="margin:24px auto 0">Before → after: <b data-fromto="30.8,10.7" data-dec="1" data-suf="%">30.8%</b> error rate.</p>
+    </div>
+  </section>
+
+  <section class="section" data-world="calm" id="principles">
+    <div class="wrap">
+      <span class="eyebrow">05 · Principles</span>
+      <div style="margin-top:40px">
+        <article class="pstack__card card" style="--i:0"><h3>Specific beats clever.</h3><p class="lead">One principle per card; cards stack as you scroll.</p></article>
+        <article class="pstack__card card" style="--i:1"><h3>Proof over promises.</h3><p class="lead">Each one with a short, concrete explanation.</p></article>
+        <article class="pstack__card card" style="--i:2"><h3>One idea, carried through.</h3><p class="lead">The last card stays; the section ends.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-world="dawn" id="contact" style="min-height:100svh;display:grid;align-content:center">
+    <div class="wrap" style="text-align:center">
+      <h2 class="display h-xl on-scene">Let's build <em>yours.</em></h2>
+      <p style="margin-top:32px"><a class="btn btn--glow" href="mailto:hello@example.com">Start a project ↗</a></p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap">© BRAND. Built with the 1milliondollarwebsiteskill starter.</div></footer>
+</body>
+</html>
