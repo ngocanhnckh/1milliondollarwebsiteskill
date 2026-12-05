@@ -32,7 +32,7 @@ Turn the confirmed moodboard into tokens. `assets/base.css` is the starting poin
 - **Buttons:** a primary "glow" button (light fill with a gradient border and a coloured shadow), a ghost secondary, and an arrow that nudges diagonally on hover.
 - **Cards:** a 22–26 px radius, hairline border, glass or solid surface and a lift on hover. No drop shadows on dark themes; use glow or nothing.
 - **Logo walls:** monochrome (`filter: brightness(0) invert(.9)`), optically sized (normalise by aspect ratio; see `logoH` in 07), in a grid with hairline cells, at 78% opacity and 100% on hover.
-- **Eyebrow chip with a live dot:** use one in the hero only.
+- **Eyebrows and status labels:** mono, uppercase, letter-spaced, with an optional short hairline before them. Never a glowing or pulsing dot (see `06-anti-slop.md`). State is carried by the word and its colour.
 
 ## Light mode or light brands
 Everything above inverts: warm paper `#f6f1ea`, ink `#14110f`, hairlines at ink 10%, and grain at 4% using `mix-blend-mode: multiply`. If a light-mode logo is needed, invert the dark one. Don't invent a new one.

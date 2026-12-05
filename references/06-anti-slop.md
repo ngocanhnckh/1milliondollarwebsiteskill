@@ -14,6 +14,7 @@
 - **Every section animating the same way** (fade-up on everything, all the time).
 - **Tailwind default grey ramp** with no temperature.
 - **"Trusted by" walls of logos** the brand has never worked with.
+- **Glowing status dots.** A small green, orange or pulsing circle before a label: "● Live", "● Available for work", "● Agents on shift", status chips, eyebrow pills, list bullets, dots between marquee logos. It is one of the most recognisable AI-template tells. Let the word, its colour or a real number carry the state. If items need separating, use a hairline or space. Timeline nodes sitting on a drawn line are structure, not decoration, and are fine.
 
 ## Visual moves that read as "studio": do
 - A tinted black or a paper white, plus one rare accent.
@@ -47,3 +48,4 @@ Do:
 3. Read only the headlines. Do they tell the story in order?
 4. Grep the copy for the banned words. Zero hits.
 5. Look at the 320 px screenshots. Is anything clipped, overlapping or invisible?
+6. Search the CSS for small circles: `border-radius: 50%` on elements under 10 px, especially with a glow `box-shadow` or a `pulse` animation. Delete every status dot you find.
